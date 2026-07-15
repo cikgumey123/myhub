@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Cikgu Mey Edu Hub</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Custom Colors Config based on specified palettes -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: '#1b4ef5',
+            brandBlueLight: '#3874ff',
+            brandPink: '#f4ceff',
+            brandRed: '#bd4444',
+            brandBeige: '#f1dec4',
+            brandGreen: '#73976a',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts (Plus Jakarta Sans & Lora for premium legibility) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body { 
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .academic-serif { font-family: 'Lora', Georgia, serif; }
+    
+    /* Elegant Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(241, 245, 249, 0.5); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.7); }
+    
+    /* Prevent any Safari / iOS screen overflow bugs */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <script id="portal-data-holder">
+    window.PORTAL_DATA = {
+      profile: {
+        name: "Cikgu Meyy",
+        title: "Guru Sekolah",
+        institution: "Makmal Pembelajaran Digital",
+        bio: "Menghimpunkan simulasi interaktif, modul pembelajaran, dan alat bantuan mengajar untuk menjadikan subjek STEM mudah difahami.",
+        avatarUrl: "", 
+        socials: {
+          github: "https://github.com",
+          linkedin: "https://linkedin.com",
+          twitter: "https://twitter.com",
+          email: "mailto:evelyn.vance@example.edu"
+        }
+      },
+      theme: {
+        palette: "vibrant", 
+        isDarkMode: false, 
+        adminPassword: "admin"
+      },
+      categories: ["Website", "Video", "Worksheet", "Learning Aids"],
+      kelasList: ["Darjah 1", "Darjah 2", "Darjah 3", "Darjah 4", "Darjah 5", "Darjah 6"],
+      subjekList: ["MATEMATIK", "SEJARAH", "BAHASA INGGERIS", "REKA BENTUK & TEKNOLOGI", "PENDIDIKAN KESIHATAN"],
+      projects: [
+        {
+          id: "proj-1",
+          title: "Portal Matematik Interaktif",
+          category: "Website",
+          kelas: "Darjah 4",
+          subjek: "MATEMATIK",
+          description: "Laman web komprehensif mengandungi semua modul matematik dan nota.",
+          url: "https://phet.colorado.edu/",
+          buttonText: "Buka Laman Web",
+          icon: "fa-globe",
+          accentColor: "blue"
+        },
+        {
+          id: "proj-2",
+          title: "Video Sejarah Kita",
+          category: "Video",
+          kelas: "Darjah 1",
+          subjek: "SEJARAH",
+          description: "Rakaman penerangan asas tentang sejarah negara.",
+          url: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+          buttonText: "Tonton Video",
+          icon: "fa-video",
+          accentColor: "rose"
+        },
+        {
+          id: "proj-3",
+          title: "Latihan Bahasa Inggeris",
+          category: "Worksheet",
+          kelas: "Darjah 1",
+          subjek: "BAHASA INGGERIS",
+          description: "Lembaran kerja interaktif untuk menguji tahap kefahaman bahasa.",
+          url: "https://example.com",
+          buttonText: "Buka Latihan",
+          icon: "fa-file-pdf",
+          accentColor: "emerald"
+        },
+        {
+          id: "proj-4",
+          title: "Asas Reka Bentuk Visual",
+          category: "Learning Aids",
+          kelas: "Darjah 6",
+          subjek: "REKA BENTUK & TEKNOLOGI",
+          description: "Alat visual interaktif meneroka elemen reka bentuk teknologi.",
+          url: "https://pubchem.ncbi.nlm.nih.gov/ptable/",
+          buttonText: "Guna Alat",
+          icon: "fa-flask",
+          accentColor: "amber"
+        }
+      ]
+    };
+  </script>
+
+  <header class="border-b border-slate-200/80 bg-white/80 dark:border-slate-800 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-40 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div id="nav-logo-box" class="h-10 w-10 rounded-xl bg-brandBlue flex items-center justify-center text-white font-extrabold shadow-md shadow-blue-200 dark:shadow-none overflow-hidden">
+          <span id="nav-initials">CM</span>
+        </div>
+        <div>
+          <h1 id="nav-title-name" class="font-bold text-slate-900 dark:text-white leading-tight text-base sm:text-lg">Cikgu Meyy</h1>
+          <p id="nav-subtitle" class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400">Portal Akademik</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center space-x-2">
+        <button id="theme-toggle-btn" class="p-2 rounded-xl text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition" title="Toggle Theme">
+          <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+        </button>
+        <button id="admin-toggle-btn" class="flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:hover:bg-slate-100 dark:text-slate-900 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span class="hidden sm:inline">Edit Site</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="relative py-14 sm:py-20 md:py-24 overflow-hidden bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+    <!-- Decorative Ambient Glows -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+      <div class="absolute -top-12 -left-12 w-96 h-96 rounded-full bg-brandBlueLight blur-3xl"></div>
+      <div class="absolute -bottom-12 -right-12 w-96 h-96 rounded-full bg-brandPink blur-3xl"></div>
+    </div>
+    
+    <div class="max-w-5xl mx-auto px-4 text-center relative z-10">
+      <div class="inline-block relative mb-8">
+        <!-- Enlarged Profile Photo Container -->
+        <div id="profile-avatar" class="w-32 h-32 sm:w-44 sm:h-44 lg:w-52 lg:h-52 rounded-full mx-auto border-4 border-white dark:border-slate-800 shadow-xl bg-gradient-to-tr from-brandBlue to-brandBlueLight flex items-center justify-center text-white text-4xl sm:text-5xl lg:text-6xl font-extrabold overflow-hidden transition-all duration-300">
+          CM
+        </div>
+      </div>
+
+      <!-- Mega Size Headings -->
+      <h2 id="hero-name" class="academic-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-slate-900 dark:text-white leading-none tracking-tight dynamic-primary-text mb-4">
+        Cikgu Meyy
+      </h2>
+      <p id="hero-title" class="text-slate-700 dark:text-slate-200 font-bold tracking-tight text-2xl sm:text-3xl md:text-4xl">
+        Guru Sekolah
+      </p>
+      
+      <div class="inline-flex items-center space-x-2 px-4 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-full text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-bold mt-6 shadow-sm">
+        <i class="fa-solid fa-building-columns text-brandBlue dark:text-brandPink"></i>
+        <span id="hero-institution">Makmal Pembelajaran Digital</span>
+      </div>
+
+      <p id="hero-bio" class="text-slate-600 dark:text-slate-400 max-w-3xl mx-auto mt-8 text-base sm:text-lg lg:text-xl leading-relaxed font-medium">
+        Menghimpunkan simulasi interaktif, modul pembelajaran, dan alat bantuan mengajar untuk menjadikan subjek STEM mudah difahami.
+      </p>
+
+      <!-- Social Media Icons -->
+      <div id="hero-socials" class="flex justify-center space-x-4 mt-8">
+        <a id="social-github" href="#" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all hover:scale-105" target="_blank"><i class="fa-brands fa-github text-lg"></i></a>
+        <a id="social-linkedin" href="#" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all hover:scale-105" target="_blank"><i class="fa-brands fa-linkedin-in text-lg"></i></a>
+        <a id="social-twitter" href="#" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all hover:scale-105" target="_blank"><i class="fa-brands fa-x-twitter text-lg"></i></a>
+        <a id="social-email" href="#" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition-all hover:scale-105" target="_blank"><i class="fa-solid fa-envelope text-lg"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-10 sm:py-14">
+    <!-- MANDATORY CLASS & SUBJECT GATEWAY (REQUIRED USER SELECTION) -->
+    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-6 sm:p-8 shadow-md mb-10 relative overflow-hidden">
+      <div class="absolute inset-0 bg-brandBlue opacity-[0.02] dark:opacity-10 pointer-events-none"></div>
+      <h3 class="text-center font-bold text-slate-800 dark:text-slate-100 mb-6 relative z-10 text-base sm:text-lg md:text-xl">Sila tetapkan spesifikasi untuk paparan bahan:</h3>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 max-w-3xl mx-auto relative z-10">
+        <select id="filter-kelas" class="w-full sm:w-1/2 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-brandBlue transition-all cursor-pointer">
+          <option value="">-- Pilih Kelas --</option>
+        </select>
+        <select id="filter-subjek" class="w-full sm:w-1/2 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-brandBlue transition-all cursor-pointer">
+          <option value="">-- Pilih Subjek --</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- HIDDEN UNTIL CLASS & SUBJECT MATCHES -->
+    <div id="content-area" class="hidden transition-opacity duration-300">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <!-- Category Pill Filters -->
+        <div id="category-filters" class="flex flex-wrap gap-2 order-2 md:order-1"></div>
+        <!-- Live Filter Search -->
+        <div class="relative max-w-xs w-full order-1 md:order-2">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-magnifying-glass"></i></span>
+          <input id="search-input" type="text" placeholder="Cari bahan..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-brandBlue transition-all shadow-sm">
+        </div>
+      </div>
+
+      <!-- Responsive Grid for Educational Cards -->
+      <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16">
+        <div class="w-16 h-16 bg-slate-100 dark:bg-slate-900 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-folder-open text-slate-400 text-xl"></i>
+        </div>
+        <h3 class="font-bold text-slate-700 dark:text-slate-300">Tiada hasil carian</h3>
+        <p class="text-sm text-slate-500 mt-1">Sila tukar kategori atau kata kunci carian.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 mt-12 text-center text-slate-500 dark:text-slate-400 text-xs transition-colors">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p id="footer-text">&copy; 2026 Portal Pendidikan. Disunting menggunakan alat terbina.</p>
+      <div class="flex items-center space-x-3">
+        <span class="inline-flex items-center text-emerald-500 font-semibold gap-1">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          GitHub Pages Ready
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL FOR PREVIEW SYSTEM -->
+  <div id="preview-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-2 sm:p-4 md:p-6 opacity-0 transition-opacity duration-300">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl w-full max-w-6xl h-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200 dark:border-slate-800 transform scale-95 transition-transform duration-300" id="preview-box">
+      <div class="px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50 dark:bg-slate-950">
+        <div class="pr-2">
+          <h3 id="preview-title" class="font-bold text-slate-800 dark:text-white text-sm sm:text-base md:text-lg line-clamp-1">Preview</h3>
+          <p class="text-[9px] sm:text-[10px] text-slate-500 mt-0.5">Nota: Sesetengah laman mungkin sekat paparan ini. Klik butang arah ke kanan jika skrin di bawah kosong.</p>
+        </div>
+        <button id="close-preview-btn" class="text-slate-400 hover:text-rose-500 bg-slate-200 dark:bg-slate-800 hover:bg-rose-100 dark:hover:bg-rose-950/50 transition h-8 w-8 rounded-full flex items-center justify-center text-lg shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="flex-grow bg-slate-100 dark:bg-slate-950 relative w-full h-full">
+        <!-- Interactive Loader -->
+        <div id="preview-loader" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+           <i class="fa-solid fa-circle-notch fa-spin text-3xl text-slate-300"></i>
+        </div>
+        <iframe id="preview-iframe" class="w-full h-full border-none relative z-10" src="" title="Preview" onload="document.getElementById('preview-loader').style.display='none'"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSWORD LOGIN OVERLAY -->
+  <div id="auth-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[70] flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-2xl shadow-2xl max-w-sm w-full border border-slate-100 dark:border-slate-800" id="auth-box">
+      <div class="text-center mb-6">
+        <div class="h-12 w-12 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3 text-lg">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h3 class="font-bold text-lg text-slate-900 dark:text-white">Admin Dashboard</h3>
+        <p class="text-xs text-slate-500 mt-1">Masukkan kata laluan untuk mula menyunting.</p>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <input id="auth-password-input" type="password" placeholder="••••" class="w-full text-center tracking-widest text-lg font-bold py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-brandBlue">
+        </div>
+        <div id="auth-error-msg" class="hidden text-xs text-rose-500 bg-rose-50 dark:bg-rose-950/20 p-2.5 rounded-xl text-center font-medium">
+          Salah PIN. Sila cuba lagi.
+        </div>
+        <div class="flex space-x-3">
+          <button id="auth-cancel-btn" class="w-1/2 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">Batal</button>
+          <button id="auth-confirm-btn" class="w-1/2 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition">Buka</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN CONFIGURATION SIDEBAR -->
+  <div id="admin-sidebar" class="fixed inset-y-0 right-0 w-full max-w-xl bg-white dark:bg-slate-900 shadow-2xl z-[80] border-l border-slate-200 dark:border-slate-800 flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out hidden">
+    <!-- Sidebar Header -->
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-950">
+      <div class="flex items-center space-x-2">
+        <span class="h-8 w-8 bg-brandBlue text-white rounded-lg flex items-center justify-center text-sm font-bold">
+          <i class="fa-solid fa-palette"></i>
+        </span>
+        <div>
+          <h3 class="font-bold text-slate-900 dark:text-white text-md">Visual Editor</h3>
+          <p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">Ruang Konfigurasi</p>
+        </div>
+      </div>
+      <button id="admin-close-btn" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Configuration Body Content -->
+    <div class="flex-grow overflow-y-auto p-5 space-y-6">
+      <!-- Tabs -->
+      <div class="flex border-b border-slate-200 dark:border-slate-800 text-xs sm:text-sm">
+        <button id="tab-btn-profile" class="flex-1 pb-2 border-b-2 border-brandBlue text-brandBlue font-semibold focus:outline-none">Profil & Gambar</button>
+        <button id="tab-btn-links" class="flex-1 pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none">Kad Kandungan</button>
+        <button id="tab-btn-security" class="flex-1 pb-2 border-b-2 border-transparent text-slate-500 hover:text-slate-800 focus:outline-none">Tema & Sekuriti</button>
+      </div>
+
+      <!-- TAB 1: PROFILE CONFIG -->
+      <div id="tab-content-profile" class="space-y-4">
+        <div>
+          <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-2">Tetapan Profil Akademik</h4>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2">
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Muat Naik Gambar Profil Baru</label>
+            <input id="edit-profile-avatar-file" type="file" accept="image/*" class="w-full text-xs p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 file:mr-2 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-[10px] file:font-bold file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200 cursor-pointer transition">
+            <input id="edit-profile-avatar" type="hidden">
+            <p class="text-[10px] text-slate-400 mt-1">Privasi Penuh: Fail akan dimuat naik ke Google Drive anda atau disimpan secara lokal di pelayar ini.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Nama Penuh</label>
+            <input id="edit-profile-name" type="text" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Jawatan / Tajuk</label>
+            <input id="edit-profile-title" type="text" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Institusi</label>
+          <input id="edit-profile-institution" type="text" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Biodata</label>
+          <textarea id="edit-profile-bio" rows="3" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950 resize-none"></textarea>
+        </div>
+      </div>
+
+      <!-- TAB 2: LINK EDITING GRID -->
+      <div id="tab-content-links" class="space-y-4 hidden">
+        <div class="flex items-center justify-between">
+          <div>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white">Kad Navigasi (Website/App)</h4>
+          </div>
+          <button id="add-project-btn" class="text-xs font-bold text-brandBlue hover:text-blue-700 bg-blue-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+            <i class="fa-solid fa-plus"></i> Tambah Kad
+          </button>
+        </div>
+        <div id="editor-projects-list" class="space-y-4"></div>
+      </div>
+
+      <!-- TAB 3: THEME OPTIONS & STORAGE LINKS -->
+      <div id="tab-content-security" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-2">Tema & Warna (Diselaraskan dengan gambar anda)</label>
+          <div class="grid grid-cols-4 gap-2" id="theme-palette-picker">
+            <button data-palette="vibrant" class="p-2.5 rounded-xl border-2 border-brandBlue bg-slate-900 text-white text-xs font-bold flex flex-col items-center gap-1 hover:opacity-90 transition">
+              <span class="w-3.5 h-3.5 rounded-full bg-brandBlue ring-2 ring-brandBlueLight"></span>
+              <span>Vibrant</span>
+            </button>
+            <button data-palette="nature" class="p-2.5 rounded-xl border-2 border-transparent bg-brandBeige text-brandRed text-xs font-bold flex flex-col items-center gap-1 hover:opacity-90 transition">
+              <span class="w-3.5 h-3.5 rounded-full bg-brandRed"></span>
+              <span>Nature</span>
+            </button>
+            <button data-palette="emerald" class="p-2.5 rounded-xl border-2 border-transparent bg-emerald-950 text-emerald-300 text-xs font-bold flex flex-col items-center gap-1 hover:opacity-90 transition">
+              <span class="w-3.5 h-3.5 rounded-full bg-emerald-600"></span>
+              <span>STEM</span>
+            </button>
+            <button data-palette="graphite" class="p-2.5 rounded-xl border-2 border-transparent bg-slate-950 text-slate-300 text-xs font-bold flex flex-col items-center gap-1 hover:opacity-90 transition">
+              <span class="w-3.5 h-3.5 rounded-full bg-slate-600"></span>
+              <span>Slate</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tag Customizations (With comma separations) -->
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Senarai Kategori (Asingkan dengan koma)</label>
+          <input id="edit-categories-tags" type="text" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+        </div>
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Senarai Kelas (Asingkan dengan koma)</label>
+          <input id="edit-kelas-tags" type="text" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+        </div>
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Senarai Subjek (Asingkan dengan koma)</label>
+          <input id="edit-subjek-tags" type="text" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+        </div>
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+          <label class="block text-xs font-semibold text-slate-500 mb-1">PIN Admin Baru</label>
+          <input id="edit-security-pin" type="text" class="w-full text-xs p-2.5 rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950" placeholder="admin">
+        </div>
+
+        <!-- GOOGLE DRIVE & SHEETS SHORTCUT STORAGE -->
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/50 p-4 rounded-xl">
+          <h4 class="font-bold text-sm text-blue-600 dark:text-blue-400 mb-1"><i class="fa-brands fa-google mr-1"></i> Pautan Google Drive & Sheets</h4>
+          <p class="text-[10px] text-slate-500 dark:text-slate-400 mb-3 leading-relaxed">Simpan pautan folder GDrive dan fail GSheet anda di sini sebagai akses pantas peribadi anda.</p>
+          
+          <div class="space-y-2 mb-3">
+            <input id="edit-gdrive-link" type="url" placeholder="Tampal pautan folder Google Drive anda..." class="w-full text-xs p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500">
+            <input id="edit-gsheet-link" type="url" placeholder="Tampal pautan fail Google Sheets anda..." class="w-full text-xs p-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500">
+          </div>
+          
+          <div class="flex gap-2">
+            <button id="btn-open-gdrive" class="flex-1 py-2 bg-blue-100 hover:bg-blue-200 text-blue-700 text-[10px] font-bold rounded-lg transition flex justify-center items-center gap-1 shadow-sm">
+              <i class="fa-brands fa-google-drive text-sm"></i> Buka GDrive
+            </button>
+            <button id="btn-open-gsheet" class="flex-1 py-2 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 text-[10px] font-bold rounded-lg transition flex justify-center items-center gap-1 shadow-sm">
+              <i class="fa-solid fa-file-excel text-sm"></i> Buka GSheets
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions Footer -->
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex space-x-3">
+      <button id="admin-preview-btn" class="w-1/2 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-extrabold hover:opacity-90 transition">Apply Previu</button>
+      <button id="admin-export-main-btn" class="w-1/2 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold hover:bg-slate-800 transition flex items-center justify-center gap-1">
+        <i class="fa-solid fa-download"></i> Save HTML
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let activeFilter = "Semua";
+    let activeKelas = "";
+    let activeSubjek = "";
+    let authUnlocked = false;
+
+    // Check for changes on boot
+    const localConfig = localStorage.getItem('PORTAL_DATA_CHANGES');
+    if (localConfig) {
+      try {
+        window.PORTAL_DATA = JSON.parse(localConfig);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    const $ = id => document.getElementById(id);
+    const qSA = selector => document.querySelectorAll(selector);
+
+    window.onload = function () {
+      applyTheme(window.PORTAL_DATA.theme.isDarkMode);
+      renderHeader();
+      renderHero();
+      populateDropdownFilters();
+      renderFilters();
+      renderProjects();
+      setupEventListeners();
+      applyStylePalette(window.PORTAL_DATA.theme.palette);
+    }
+
+    // Populate dropdown with school grade setup
+    function populateDropdownFilters() {
+      const kelasSelect = $('filter-kelas');
+      const subjekSelect = $('filter-subjek');
+      
+      kelasSelect.innerHTML = '<option value="">-- Pilih Kelas --</option>';
+      window.PORTAL_DATA.kelasList.forEach(k => {
+        kelasSelect.innerHTML += `<option value="${k}" ${activeKelas === k ? 'selected' : ''}>${k}</option>`;
+      });
+
+      subjekSelect.innerHTML = '<option value="">-- Pilih Subjek --</option>';
+      window.PORTAL_DATA.subjekList.forEach(s => {
+        subjekSelect.innerHTML += `<option value="${s}" ${activeSubjek === s ? 'selected' : ''}>${s}</option>`;
+      });
+    }
+
+    function applyTheme(isDark) {
+      window.PORTAL_DATA.theme.isDarkMode = isDark;
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        $('theme-icon').className = "fa-solid fa-sun text-lg text-amber-400";
+      } else {
+        document.documentElement.classList.remove('dark');
+        $('theme-icon').className = "fa-solid fa-moon text-lg text-slate-600";
+      }
+    }
+
+    // Color hunts matching Cikgu Meyy visual styles
+    function applyStylePalette(paletteName) {
+      window.PORTAL_DATA.theme.palette = paletteName || "vibrant";
+      
+      const paletteConfigs = {
+        vibrant: {
+          primaryText: "text-brandBlue dark:text-brandPink",
+          bgGradient: "from-brandBlue to-brandBlueLight",
+          navBg: "bg-brandBlue",
+          shadowColor: "shadow-blue-200"
+        },
+        nature: {
+          primaryText: "text-brandRed dark:text-brandBeige",
+          bgGradient: "from-brandRed to-brandGreen",
+          navBg: "bg-brandRed",
+          shadowColor: "shadow-red-200"
+        },
+        emerald: {
+          primaryText: "text-emerald-600 dark:text-emerald-400",
+          bgGradient: "from-emerald-500 to-teal-400",
+          navBg: "bg-emerald-600",
+          shadowColor: "shadow-emerald-200"
+        },
+        graphite: {
+          primaryText: "text-slate-800 dark:text-slate-300",
+          bgGradient: "from-slate-700 to-slate-500",
+          navBg: "bg-slate-800",
+          shadowColor: "shadow-slate-200"
+        }
+      };
+
+      const selected = paletteConfigs[paletteName] || paletteConfigs.vibrant;
+      
+      // Update headings colors
+      const textToUpdate = qSA('.dynamic-primary-text');
+      textToUpdate.forEach(el => {
+        el.className = el.className.replace(/text-[a-zA-Z0-9-]+/g, ''); 
+        el.classList.add(...selected.primaryText.split(' '));
+      });
+
+      // Update logo box
+      const logoBox = $('nav-logo-box');
+      if (logoBox) {
+        logoBox.className = `h-10 w-10 rounded-xl flex items-center justify-center text-white font-extrabold shadow-md overflow-hidden ${selected.navBg} ${selected.shadowColor} dark:shadow-none`;
+      }
+
+      // Update hero avatar circle dynamically
+      const avatarBox = $('profile-avatar');
+      if (avatarBox) {
+        const innerHTML = avatarBox.innerHTML;
+        avatarBox.className = `w-32 h-32 sm:w-44 sm:h-44 lg:w-52 lg:h-52 rounded-full mx-auto border-4 border-white dark:border-slate-800 shadow-xl bg-gradient-to-tr ${selected.bgGradient} flex items-center justify-center text-white text-3xl sm:text-4xl lg:text-5xl font-extrabold overflow-hidden relative`;
+        avatarBox.innerHTML = innerHTML;
+      }
+    }
+
+    function renderHeader() {
+      const p = window.PORTAL_DATA.profile;
+      $('nav-title-name').textContent = p.name;
+      $('nav-subtitle').textContent = p.institution || "Portal Akademik";
+      
+      const initials = p.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+      
+      if (p.avatarUrl) {
+         $('nav-logo-box').innerHTML = `<img src="${p.avatarUrl}" class="w-full h-full object-cover">`;
+      } else {
+         $('nav-logo-box').innerHTML = `<span id="nav-initials">${initials}</span>`;
+      }
+    }
+
+    function renderHero() {
+      const p = window.PORTAL_DATA.profile;
+      $('hero-name').textContent = p.name;
+      $('hero-title').textContent = p.title;
+      $('hero-institution').textContent = p.institution;
+      $('hero-bio').textContent = p.bio;
+
+      const initials = p.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+      
+      if (p.avatarUrl && p.avatarUrl.trim() !== "") {
+        $('profile-avatar').innerHTML = `<img src="${p.avatarUrl}" alt="${p.name}" class="absolute inset-0 w-full h-full object-cover z-10" onerror="this.style.display='none'; this.parentElement.innerText='${initials}'">`;
+      } else {
+        $('profile-avatar').textContent = initials;
+      }
+    }
+
+    function renderFilters() {
+      const container = $('category-filters');
+      container.innerHTML = '';
+      
+      const cats = ["Semua", ...window.PORTAL_DATA.categories];
+      
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        const isActive = activeFilter === cat;
+        btn.textContent = cat;
+        
+        if (isActive) {
+          btn.className = "px-4 py-2.5 text-xs font-semibold rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm transition";
+        } else {
+          btn.className = "px-4 py-2.5 text-xs font-semibold rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition";
+        }
+        
+        btn.addEventListener('click', () => {
+          activeFilter = cat;
+          renderFilters();
+          renderProjects();
+        });
+        
+        container.appendChild(btn);
+      });
+    }
+
+    function renderProjects() {
+      const contentArea = $('content-area');
+      const grid = $('projects-grid');
+      
+      // Enforce choosing class and subject first!
+      if (!activeKelas || !activeSubjek) {
+        contentArea.classList.add('hidden');
+        return;
+      } else {
+        contentArea.classList.remove('hidden');
+      }
+
+      grid.innerHTML = '';
+      
+      const searchVal = $('search-input').value.toLowerCase().trim();
+      let filtered = window.PORTAL_DATA.projects.filter(p => p.kelas === activeKelas && p.subjek === activeSubjek);
+      
+      if (activeFilter !== "Semua") {
+        filtered = filtered.filter(p => p.category === activeFilter);
+      }
+      if (searchVal) {
+        filtered = filtered.filter(p => p.title.toLowerCase().includes(searchVal) || p.description.toLowerCase().includes(searchVal));
+      }
+
+      if (filtered.length === 0) {
+        $('empty-state').classList.remove('hidden');
+        return;
+      } else {
+        $('empty-state').classList.add('hidden');
+      }
+
+      filtered.forEach(proj => {
+        const card = document.createElement('div');
+        card.className = "bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 group";
+        
+        const icon = proj.icon || "fa-laptop-code";
+        const accentColor = proj.accentColor || "blue"; 
+        const buttonLabel = proj.buttonText || "Launch App";
+        
+        const bgLight = `bg-${accentColor}-50 dark:bg-${accentColor}-900/20`;
+        const textColor = `text-${accentColor}-600 dark:text-${accentColor}-400`;
+        const bgBtn = `bg-${accentColor}-600 hover:bg-${accentColor}-500 text-white`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 uppercase tracking-wide">
+                ${proj.category}
+              </span>
+              <div class="h-10 w-10 ${bgLight} ${textColor} rounded-xl flex items-center justify-center text-base shadow-sm transition">
+                <i class="fa-solid ${icon}"></i>
+              </div>
+            </div>
+            <h3 class="font-bold text-slate-900 dark:text-white mt-4 text-base sm:text-lg group-hover:${textColor} transition-colors line-clamp-1">
+              ${proj.title}
+            </h3>
+            <p class="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-2.5 leading-relaxed line-clamp-2">
+              ${proj.description}
+            </p>
+          </div>
+          
+          <div class="mt-6 flex gap-2">
+            <button onclick="openPreview('${proj.url}', '${proj.title.replace(/'/g, "\\'")}')" class="flex-1 flex items-center justify-center bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs py-3 px-3 rounded-xl transition duration-200 gap-1.5 border border-slate-200/50 dark:border-slate-700 cursor-pointer">
+              <i class="fa-solid fa-eye text-[10px]"></i>
+              <span>Preview</span>
+            </button>
+            <a href="${proj.url}" target="_blank" class="flex-1 flex items-center justify-center ${bgBtn} font-bold text-xs py-3 px-3 rounded-xl transition duration-200 gap-1.5 shadow-sm text-center">
+              <span>${buttonLabel}</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    window.openPreview = function(url, title) {
+      $('preview-title').textContent = title + " (Previu Live)";
+      $('preview-iframe').src = url;
+      $('preview-loader').style.display = 'flex';
+      const modal = $('preview-modal');
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        $('preview-box').classList.remove('scale-95');
+      }, 10);
+    }
+    
+    window.closePreview = function() {
+      $('preview-box').classList.add('scale-95');
+      const modal = $('preview-modal');
+      modal.classList.add('opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        $('preview-iframe').src = "";
+      }, 300);
+    }
+
+    function setupEventListeners() {
+      // Gateway Inputs
+      $('filter-kelas').addEventListener('change', (e) => {
+        activeKelas = e.target.value;
+        renderProjects();
+      });
+      $('filter-subjek').addEventListener('change', (e) => {
+        activeSubjek = e.target.value;
+        renderProjects();
+      });
+      
+      $('theme-toggle-btn').addEventListener('click', () => {
+        applyTheme(!window.PORTAL_DATA.theme.isDarkMode);
+        saveStateLocal();
+      });
+
+      $('search-input').addEventListener('input', renderProjects);
+      $('close-preview-btn').addEventListener('click', window.closePreview);
+
+      // Admin Login Controls
+      $('admin-toggle-btn').addEventListener('click', () => {
+        if (authUnlocked) {
+          toggleAdminSidebar(true);
+        } else {
+          openAuthDialog();
+        }
+      });
+
+      $('auth-cancel-btn').addEventListener('click', () => {
+        $('auth-overlay').classList.add('hidden');
+      });
+
+      $('auth-confirm-btn').addEventListener('click', verifyAdminPin);
+      $('auth-password-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') verifyAdminPin();
+      });
+
+      // Tab switcher
+      $('tab-btn-profile').addEventListener('click', () => switchTab('profile'));
+      $('tab-btn-links').addEventListener('click', () => switchTab('links'));
+      $('tab-btn-security').addEventListener('click', () => switchTab('security'));
+
+      $('admin-close-btn').addEventListener('click', () => toggleAdminSidebar(false));
+      $('add-project-btn').addEventListener('click', createNewProjectCard);
+
+      // Convert dynamic image upload to base64 inline for dynamic offline storage
+      $('edit-profile-avatar-file').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(event) {
+            const base64Url = event.target.result;
+            $('edit-profile-avatar').value = base64Url;
+            window.PORTAL_DATA.profile.avatarUrl = base64Url;
+            renderHeader();
+            renderHero();
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // Simple click redirects for GDrive & GSheets
+      $('btn-open-gdrive').addEventListener('click', () => {
+        const link = $('edit-gdrive-link').value;
+        if(link) window.open(link, '_blank');
+        else alertMessage("Tiada Pautan", "Sila masukkan pautan GDrive terlebih dahulu.", "error");
+      });
+
+      $('btn-open-gsheet').addEventListener('click', () => {
+        const link = $('edit-gsheet-link').value;
+        if(link) window.open(link, '_blank');
+        else alertMessage("Tiada Pautan", "Sila masukkan pautan GSheets terlebih dahulu.", "error");
+      });
+
+      // Visual Admin configuration updates
+      $('admin-preview-btn').addEventListener('click', () => {
+        compileInputsToState();
+        renderHeader();
+        renderHero();
+        populateDropdownFilters();
+        renderFilters();
+        renderProjects();
+        applyStylePalette(window.PORTAL_DATA.theme.palette);
+        alertMessage("Dikemaskini!", "Perubahan berjaya dilihat. Sila Export HTML untuk menyimpannya kekal.", "success");
+      });
+
+      $('admin-export-main-btn').addEventListener('click', () => {
+        compileInputsToState();
+        exportCompleteHtml();
+      });
+
+      // Style Color Palette picker trigger
+      const paletteButtons = qSA('#theme-palette-picker button');
+      paletteButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          paletteButtons.forEach(b => {
+            b.classList.remove('border-brandBlue', 'border-slate-800');
+            b.classList.add('border-transparent');
+          });
+          const targetPalette = btn.getAttribute('data-palette');
+          btn.classList.remove('border-transparent');
+          btn.classList.add(window.PORTAL_DATA.theme.isDarkMode ? 'border-slate-400' : 'border-slate-800');
+          window.PORTAL_DATA.theme.palette = targetPalette;
+          applyStylePalette(targetPalette);
+        });
+      });
+    }
+
+    function openAuthDialog() {
+      $('auth-overlay').classList.remove('hidden');
+      $('auth-password-input').value = '';
+      $('auth-error-msg').classList.add('hidden');
+      $('auth-password-input').focus();
+    }
+
+    function verifyAdminPin() {
+      if ($('auth-password-input').value === window.PORTAL_DATA.theme.adminPassword) {
+        authUnlocked = true;
+        $('auth-overlay').classList.add('hidden');
+        toggleAdminSidebar(true);
+        populateEditorFields();
+      } else {
+        $('auth-error-msg').classList.remove('hidden');
+      }
+    }
+
+    function toggleAdminSidebar(open) {
+      const sidebar = $('admin-sidebar');
+      if (open) {
+        sidebar.classList.remove('hidden');
+        setTimeout(() => sidebar.classList.remove('translate-x-full'), 50);
+      } else {
+        sidebar.classList.add('translate-x-full');
+        setTimeout(() => sidebar.classList.add('hidden'), 300);
+      }
+    }
+
+    function switchTab(tabId) {
+      ['profile', 'links', 'security'].forEach(t => {
+        const btn = $(`tab-btn-${t}`);
+        const content = $(`tab-content-${t}`);
+        if (t === tabId) {
+          btn.classList.replace('border-transparent', 'border-brandBlue');
+          btn.classList.replace('text-slate-500', 'text-brandBlue');
+          content.classList.remove('hidden');
+        } else {
+          btn.classList.replace('border-brandBlue', 'border-transparent');
+          btn.classList.replace('text-brandBlue', 'text-slate-500');
+          content.classList.add('hidden');
+        }
+      });
+    }
+
+    function populateEditorFields() {
+      const d = window.PORTAL_DATA;
+      $('edit-profile-avatar').value = d.profile.avatarUrl || '';
+      $('edit-profile-name').value = d.profile.name;
+      $('edit-profile-title').value = d.profile.title;
+      $('edit-profile-institution').value = d.profile.institution;
+      $('edit-profile-bio').value = d.profile.bio;
+      $('edit-security-pin').value = d.theme.adminPassword;
+      $('edit-categories-tags').value = d.categories.join(', ');
+      $('edit-kelas-tags').value = d.kelasList.join(', ');
+      $('edit-subjek-tags').value = d.subjekList.join(', ');
+      
+      $('edit-gdrive-link').value = d.theme.gdriveLink || '';
+      $('edit-gsheet-link').value = d.theme.gsheetLink || '';
+
+      populateProjectsEditorList();
+
+      qSA('#theme-palette-picker button').forEach(btn => {
+        if (btn.getAttribute('data-palette') === d.theme.palette) {
+          btn.classList.remove('border-transparent');
+          btn.classList.add('border-slate-800');
+        } else {
+          btn.classList.add('border-transparent');
+          btn.classList.remove('border-slate-800');
+        }
+      });
+    }
+
+    function populateProjectsEditorList() {
+      const container = $('editor-projects-list');
+      container.innerHTML = '';
+
+      window.PORTAL_DATA.projects.forEach((proj, idx) => {
+        const row = document.createElement('div');
+        row.className = "p-4 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3";
+        row.dataset.index = idx;
+        
+        row.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">#${idx + 1}: ${proj.title || 'Tanpa Tajuk'}</span>
+            <button onclick="removeProjectFromEditor(${idx})" class="p-1 text-rose-500 hover:bg-rose-50 rounded-lg text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div><label class="block text-[10px] text-slate-400 mb-0.5">Tajuk Kad</label><input type="text" value="${proj.title || ''}" class="proj-input w-full p-2 border border-slate-200 bg-white dark:bg-slate-900 rounded-lg" data-key="title"></div>
+            <div><label class="block text-[10px] text-slate-400 mb-0.5">Kategori</label><select class="proj-input w-full p-2 border border-slate-200 bg-white dark:bg-slate-900 rounded-lg" data-key="category">${window.PORTAL_DATA.categories.map(c => `<option value="${c}" ${proj.category === c ? 'selected': ''}>${c}</option>`).join('')}</select></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs mt-2">
+            <div><label class="block text-[10px] text-slate-400 mb-0.5">Penetapan Kelas</label><select class="proj-input w-full p-2 border border-slate-200 bg-white dark:bg-slate-900 rounded-lg" data-key="kelas">${window.PORTAL_DATA.kelasList.map(k => `<option value="${k}" ${proj.kelas === k ? 'selected': ''}>${k}</option>`).join('')}</select></div>
+            <div><label class="block text-[10px] text-slate-400 mb-0.5">Penetapan Subjek</label><select class="proj-input w-full p-2 border border-slate-200 bg-white dark:bg-slate-900 rounded-lg" data-key="subjek">${window.PORTAL_DATA.subjekList.map(s => `<option value="${s}" ${proj.subjek === s ? 'selected': ''}>${s}</option>`).join('')}</select></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs mt-2">
+            <div><label class="block text-[10px] text-slate-400 mb-0.5">URL Website / Alat</label><input type="url" value="${proj.url || ''}" class="proj-input w-full p-2 border border-slate-200 bg-white dark:bg-slate-900 rounded-lg" data-key="url" placeholder="https://"></div>
+            <div><label class="block text-[10px] text-slate-400 mb-0.5">Teks Butang</label><input type="text" value="${proj.buttonText || 'Buka'}" class="proj-input w-full p-2 border border-slate-200 bg-white dark:bg-slate-900 rounded-lg" data-key="buttonText"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div><label class="block text-[10px] text-slate-400 mb-0.5">Ikon (FontAwesome)</label><input type="text" value="${proj.icon || 'fa-star'}" class="proj-input w-full p-2 border border-slate-200 bg-white dark:bg-slate-900 rounded-lg" data-key="icon"></div>
+            <div><label class="block text-[10px] text-slate-400 mb-0.5">Warna Aksen</label><select class="proj-input w-full p-2 border border-slate-200 bg-white dark:bg-slate-900 rounded-lg" data-key="accentColor">
+              <option value="blue" ${proj.accentColor === 'blue' ? 'selected' : ''}>Biru</option>
+              <option value="emerald" ${proj.accentColor === 'emerald' ? 'selected' : ''}>Hijau (Emerald)</option>
+              <option value="rose" ${proj.accentColor === 'rose' ? 'selected' : ''}>Merah (Rose)</option>
+              <option value="amber" ${proj.accentColor === 'amber' ? 'selected' : ''}>Kuning (Amber)</option>
+              <option value="slate" ${proj.accentColor === 'slate' ? 'selected' : ''}>Kelabu</option>
+            </select></div>
+          </div>
+          <div><label class="block text-[10px] text-slate-400 mb-0.5">Penerangan Ringkas</label><textarea rows="2" class="proj-input w-full p-2 text-xs border border-slate-200 bg-white dark:bg-slate-900 rounded-lg resize-none" data-key="description">${proj.description || ''}</textarea></div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function createNewProjectCard() {
+      compileInputsToState();
+      window.PORTAL_DATA.projects.unshift({
+        id: "proj-" + Date.now(),
+        title: "Kandungan Baru",
+        category: window.PORTAL_DATA.categories[0] || "Website",
+        kelas: window.PORTAL_DATA.kelasList[0] || "",
+        subjek: window.PORTAL_DATA.subjekList[0] || "",
+        description: "Tambah penerangan untuk modul atau website ini.",
+        url: "https://example.com",
+        buttonText: "Buka Laman",
+        icon: "fa-rocket",
+        accentColor: "blue"
+      });
+      populateProjectsEditorList();
+      renderProjects();
+    }
+
+    window.removeProjectFromEditor = function(index) {
+      if (confirm("Padam kad ini secara kekal?")) {
+        window.PORTAL_DATA.projects.splice(index, 1);
+        populateProjectsEditorList();
+        renderProjects();
+      }
+    }
+
+    function compileInputsToState() {
+      const d = window.PORTAL_DATA;
+      d.profile.avatarUrl = $('edit-profile-avatar').value;
+      d.profile.name = $('edit-profile-name').value;
+      d.profile.title = $('edit-profile-title').value;
+      d.profile.institution = $('edit-profile-institution').value;
+      d.profile.bio = $('edit-profile-bio').value;
+      d.theme.adminPassword = $('edit-security-pin').value;
+      d.theme.gdriveLink = $('edit-gdrive-link').value;
+      d.theme.gsheetLink = $('edit-gsheet-link').value;
+      
+      const catsArray = $('edit-categories-tags').value.split(',').map(s => s.trim()).filter(s => s !== '');
+      if (catsArray.length > 0) d.categories = catsArray;
+
+      const kelasArray = $('edit-kelas-tags').value.split(',').map(s => s.trim()).filter(s => s !== '');
+      if (kelasArray.length > 0) d.kelasList = kelasArray;
+
+      const subjekArray = $('edit-subjek-tags').value.split(',').map(s => s.trim()).filter(s => s !== '');
+      if (subjekArray.length > 0) d.subjekList = subjekArray;
+
+      const compiledProjects = [];
+      qSA('#editor-projects-list > div').forEach(row => {
+        const index = parseInt(row.dataset.index);
+        const updatedProj = { ...window.PORTAL_DATA.projects[index] };
+        row.querySelectorAll('.proj-input').forEach(input => {
+          updatedProj[input.dataset.key] = input.value;
+        });
+        compiledProjects.push(updatedProj);
+      });
+      if (compiledProjects.length > 0 || window.PORTAL_DATA.projects.length === 0) {
+        d.projects = compiledProjects;
+      }
+      saveStateLocal();
+    }
+
+    function saveStateLocal() {
+      localStorage.setItem('PORTAL_DATA_CHANGES', JSON.stringify(window.PORTAL_DATA));
+    }
+
+    function exportCompleteHtml() {
+      compileInputsToState();
+      
+      const savedDataState = { ...window.PORTAL_DATA };
+      const docClone = document.documentElement.cloneNode(true);
+      
+      // Clean hidden UI overlay assets before rendering build bundle
+      ['#admin-sidebar', '#auth-overlay', '#preview-modal'].forEach(id => {
+        const el = docClone.querySelector(id);
+        if (el) {
+          el.classList.add('hidden');
+          if (id === '#admin-sidebar') el.classList.add('translate-x-full');
+        }
+      });
+      
+      const iframePreview = docClone.querySelector('#preview-iframe');
+      if (iframePreview) iframePreview.src = '';
+
+      // Overwrite raw state template container with latest values
+      const dataHolder = docClone.querySelector('#portal-data-holder');
+      if (dataHolder) {
+        dataHolder.textContent = `\n    window.PORTAL_DATA = ${JSON.stringify(savedDataState, null, 2)};\n  `;
+      }
+
+      const notification = docClone.querySelector('#custom-alert');
+      if (notification) notification.remove();
+
+      // Bundle elements and trigger HTML file download
+      const blob = new Blob(['<!DOCTYPE html>\n<html lang="en" class="scroll-smooth">\n' + docClone.innerHTML + '\n</html>'], { type: 'text/html' });
+      const dl = document.createElement('a');
+      dl.href = URL.createObjectURL(blob);
+      dl.download = 'index.html';
+      document.body.appendChild(dl);
+      dl.click();
+      document.body.removeChild(dl);
+      
+      alertMessage("Dimuat Turun!", "Sila muat naik fail index.html baru ini ke GitHub Pages.", "success");
+    }
+
+    function alertMessage(title, text, type = 'info') {
+      const existing = $('custom-alert');
+      if (existing) existing.remove();
+      
+      const container = document.createElement('div');
+      container.id = "custom-alert";
+      
+      let icon = "fa-circle-check";
+      let iconColor = "text-emerald-400";
+      if (type === 'error') {
+        icon = "fa-circle-exclamation";
+        iconColor = "text-rose-500";
+      }
+
+      container.className = "fixed bottom-5 right-5 max-w-sm w-[calc(100%-40px)] sm:w-full bg-slate-900 text-white dark:bg-white dark:text-slate-900 rounded-2xl p-4 shadow-2xl z-[100] flex items-start gap-3 border border-slate-800 dark:border-slate-100 transform translate-y-10 opacity-0 transition-all duration-300";
+      container.innerHTML = `
+        <div class="${iconColor} text-lg mt-0.5"><i class="fa-solid ${icon}"></i></div>
+        <div class="flex-grow">
+          <h4 class="font-bold text-xs leading-none">${title}</h4>
+          <p class="text-[11px] text-slate-300 dark:text-slate-600 mt-1.5 leading-relaxed">${text}</p>
+        </div>
+        <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white dark:hover:text-slate-900 cursor-pointer">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      `;
+      document.body.appendChild(container);
+      setTimeout(() => container.classList.remove('translate-y-10', 'opacity-0'), 10);
+      setTimeout(() => {
+        if ($('custom-alert')) {
+          $('custom-alert').classList.add('translate-y-10', 'opacity-0');
+          setTimeout(() => $('custom-alert').remove(), 300);
+        }
+      }, 6000);
+    }
+  </script>
+</body>
+</html>
