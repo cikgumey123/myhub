@@ -565,17 +565,58 @@
         </div>
       </div>
 
-      <!-- TAB 2: LINK EDITING GRID -->
+      <!-- TAB 2: LINK EDITING GRID (DENGAN PENAPIS TAHUN/KELAS & SUBJEK) -->
       <div id="tab-content-links" class="space-y-4 hidden">
         <div class="flex items-center justify-between">
           <div>
             <h4 class="font-bold text-sm text-slate-900 dark:text-white">Kad Navigasi & Fail GDrive</h4>
             <p class="text-[10px] text-slate-400">Muat naik fail PDF/Gambar/Video terus ke GDrive pada setiap kad.</p>
           </div>
-          <button id="add-project-btn" class="text-xs font-bold text-brandBlue hover:text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1">
+          <button id="add-project-btn" class="text-xs font-bold text-brandBlue hover:text-indigo-700 bg-indigo-50 dark:bg-indigo-950/60 px-3 py-1.5 rounded-lg transition flex items-center gap-1 cursor-pointer">
             <i class="fa-solid fa-plus"></i> Tambah Kad
           </button>
         </div>
+
+        <!-- KOTAK PENAPIS TAHUN/KELAS & SUBJEK DI DALAM EDITOR -->
+        <div class="bg-slate-100/80 dark:bg-slate-800/70 p-3 rounded-xl border border-slate-200/80 dark:border-slate-700 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-filter text-brandBlue"></i>
+              <span>Tapis Kad Untuk Disunting:</span>
+            </span>
+            <button id="editor-filter-reset" class="text-[10px] font-bold text-brandBlue hover:underline cursor-pointer">
+              Papar Semua
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Tahun / Kelas</label>
+              <select id="editor-filter-kelas" class="w-full text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brandBlue cursor-pointer">
+                <option value="">-- Semua Kelas --</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 dark:text-slate-400 mb-0.5">Subjek</label>
+              <select id="editor-filter-subjek" class="w-full text-xs p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brandBlue cursor-pointer">
+                <option value="">-- Semua Subjek --</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-slate-400 text-xs">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input id="editor-filter-search" type="text" placeholder="Cari tajuk kad..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-1 focus:ring-brandBlue">
+          </div>
+
+          <div class="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-0.5">
+            <span id="editor-cards-count" class="font-semibold">Memaparkan semua kad</span>
+            <span class="italic">Tip: Klik "+ Tambah Kad" untuk tambah ikut tapisan</span>
+          </div>
+        </div>
+
         <div id="editor-projects-list" class="space-y-4"></div>
       </div>
 
@@ -676,6 +717,9 @@
     let activeFilter = "Semua";
     let activeKelas = "";
     let activeSubjek = "";
+    let editorFilterKelas = "";
+    let editorFilterSubjek = "";
+    let editorFilterSearch = "";
     let authUnlocked = false;
     let sessionAdminPin = "";
 
@@ -935,7 +979,6 @@
       });
     }
 
-    // Ekstrak 11-aksara ID Video YouTube daripada sebarang format pautan YouTube
     function extractYouTubeId(url) {
       if (!url || typeof url !== 'string') return null;
       const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts|live)\/|.*[?&]v=)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
@@ -943,17 +986,14 @@
       return match ? match[1] : null;
     }
 
-    // Format pautan untuk iframe (Menyelesaikan isu YouTube Error 153 & GDrive Preview)
     function formatEmbedUrl(url) {
       if (!url) return "";
 
-      // 1. Semak jika pautan Google Drive
       const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]{25,})/);
       if (driveMatch && driveMatch[1] && !url.includes('thumbnail')) {
         return `https://drive.google.com/file/d/${driveMatch[1]}/preview`;
       }
 
-      // 2. Semak jika pautan YouTube
       const ytId = extractYouTubeId(url);
       if (ytId) {
         let embedUrl = `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1`;
@@ -966,7 +1006,6 @@
       return url;
     }
 
-    // Tukar pautan embed YouTube kepada pautan tontonan biasa untuk butang "Buka Tab Baru"
     function getDirectWatchUrl(url) {
       const ytId = extractYouTubeId(url);
       if (ytId) return `https://www.youtube.com/watch?v=${ytId}`;
@@ -988,6 +1027,23 @@
       subjekSelect.innerHTML = '<option value="">Pilih Subjek</option>';
       window.PORTAL_DATA.subjekList.forEach(s => {
         subjekSelect.innerHTML += `<option value="${s}" ${activeSubjek === s ? 'selected' : ''}>${s}</option>`;
+      });
+    }
+
+    // Isi pilihan dropdown penapis di dalam Visual Cloud Editor
+    function populateEditorFilterDropdowns() {
+      const edKelas = $('editor-filter-kelas');
+      const edSubjek = $('editor-filter-subjek');
+      if (!edKelas || !edSubjek) return;
+
+      edKelas.innerHTML = '<option value="">-- Semua Kelas --</option>';
+      (window.PORTAL_DATA.kelasList || []).forEach(k => {
+        edKelas.innerHTML += `<option value="${k}" ${editorFilterKelas === k ? 'selected' : ''}>${k}</option>`;
+      });
+
+      edSubjek.innerHTML = '<option value="">-- Semua Subjek --</option>';
+      (window.PORTAL_DATA.subjekList || []).forEach(s => {
+        edSubjek.innerHTML += `<option value="${s}" ${editorFilterSubjek === s ? 'selected' : ''}>${s}</option>`;
       });
     }
 
@@ -1215,7 +1271,6 @@
       }
     }
 
-    // Fungsi Buka Modal Preview (Bebas Ralat YouTube Error 153)
     window.openPreview = function(url, title) {
       $('preview-title').textContent = title + " (Previu Live)";
       const watchUrl = getDirectWatchUrl(url);
@@ -1226,8 +1281,6 @@
       const fallbackBox = $('youtube-local-fallback');
       const iframeEl = $('preview-iframe');
 
-      // Jika fail dibuka menerusi file:// di komputer & pautan ialah YouTube,
-      // paparkan kad pemain thumbnail kerana YouTube menyekat protokol file:// dengan Error 153
       if (ytId && isLocalFile) {
         $('preview-loader').style.display = 'none';
         iframeEl.src = "";
@@ -1321,6 +1374,36 @@
       $('admin-close-btn').addEventListener('click', () => toggleAdminSidebar(false));
       $('add-project-btn').addEventListener('click', createNewProjectCard);
 
+      // Event Listeners untuk Penapis Kad di dalam Visual Cloud Editor
+      $('editor-filter-kelas').addEventListener('change', (e) => {
+        compileInputsToState(); // Simpan sebarang suntingan semasa sebelum menukar penapis
+        editorFilterKelas = e.target.value;
+        populateProjectsEditorList();
+      });
+
+      $('editor-filter-subjek').addEventListener('change', (e) => {
+        compileInputsToState();
+        editorFilterSubjek = e.target.value;
+        populateProjectsEditorList();
+      });
+
+      $('editor-filter-search').addEventListener('input', (e) => {
+        compileInputsToState();
+        editorFilterSearch = e.target.value.toLowerCase().trim();
+        populateProjectsEditorList();
+      });
+
+      $('editor-filter-reset').addEventListener('click', () => {
+        compileInputsToState();
+        editorFilterKelas = "";
+        editorFilterSubjek = "";
+        editorFilterSearch = "";
+        $('editor-filter-kelas').value = "";
+        $('editor-filter-subjek').value = "";
+        $('editor-filter-search').value = "";
+        populateProjectsEditorList();
+      });
+
       // Auto-Upload Gambar Bulat Pertama ke Google Drive
       $('edit-profile-avatar-file').addEventListener('change', async (e) => {
         const file = e.target.files[0];
@@ -1394,6 +1477,8 @@
 
       $('admin-preview-btn').addEventListener('click', () => {
         compileInputsToState();
+        populateEditorFilterDropdowns();
+        populateProjectsEditorList();
         refreshAllUI();
         alertMessage("Previu Dikemaskini!", "Klik 'Simpan ke Cloud' untuk simpan terus ke Google Sheets.", "success");
       });
@@ -1492,6 +1577,11 @@
     }
 
     function switchTab(tabId) {
+      compileInputsToState();
+      if (tabId === 'links') {
+        populateEditorFilterDropdowns();
+        populateProjectsEditorList();
+      }
       ['profile', 'links', 'security'].forEach(t => {
         const btn = $(`tab-btn-${t}`);
         const content = $(`tab-content-${t}`);
@@ -1533,6 +1623,7 @@
       $('edit-gdrive-link').value = d.theme.gdriveLink || '';
       $('edit-gsheet-link').value = d.theme.gsheetLink || '';
 
+      populateEditorFilterDropdowns();
       populateProjectsEditorList();
 
       qSA('#theme-palette-picker button').forEach(btn => {
@@ -1546,19 +1637,36 @@
       });
     }
 
+    // Paparkan senarai kad di dalam editor berdasarkan penapis Tahun/Kelas, Subjek & Carian
     function populateProjectsEditorList() {
       const container = $('editor-projects-list');
+      const countLabel = $('editor-cards-count');
       container.innerHTML = '';
 
-      window.PORTAL_DATA.projects.forEach((proj, idx) => {
+      const allProjects = window.PORTAL_DATA.projects || [];
+      let shownCount = 0;
+
+      allProjects.forEach((proj, idx) => {
+        const matchKelas = !editorFilterKelas || proj.kelas === editorFilterKelas;
+        const matchSubjek = !editorFilterSubjek || proj.subjek === editorFilterSubjek;
+        const matchSearch = !editorFilterSearch ||
+          (proj.title || '').toLowerCase().includes(editorFilterSearch) ||
+          (proj.description || '').toLowerCase().includes(editorFilterSearch);
+
+        if (!matchKelas || !matchSubjek || !matchSearch) return;
+        shownCount++;
+
         const row = document.createElement('div');
-        row.className = "p-4 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3";
+        row.className = "editor-project-row p-4 bg-slate-50 dark:bg-slate-950/60 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3";
         row.dataset.index = idx;
         
         row.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">#${idx + 1}: ${proj.title || 'Tanpa Tajuk'}</span>
-            <button onclick="removeProjectFromEditor(${idx})" class="p-1 text-rose-500 hover:bg-rose-50 rounded-lg text-xs cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300">#${idx + 1}: ${proj.title || 'Tanpa Tajuk'}</span>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-indigo-100 text-brandBlue dark:bg-indigo-950 dark:text-indigo-300">${proj.kelas || '-'} • ${proj.subjek || '-'}</span>
+            </div>
+            <button onclick="removeProjectFromEditor(${idx})" class="p-1 text-rose-500 hover:bg-rose-50 rounded-lg text-xs cursor-pointer shrink-0" title="Padam Kad"><i class="fa-solid fa-trash-can"></i></button>
           </div>
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div><label class="block text-[10px] text-slate-400 mb-0.5">Tajuk Kad</label><input type="text" value="${proj.title || ''}" class="proj-input w-full p-2 border border-slate-200 bg-white dark:bg-slate-900 rounded-lg" data-key="title"></div>
@@ -1598,6 +1706,21 @@
         `;
         container.appendChild(row);
       });
+
+      if (countLabel) {
+        countLabel.textContent = `Memaparkan ${shownCount} daripada ${allProjects.length} kad`;
+      }
+
+      if (shownCount === 0) {
+        const emptyBox = document.createElement('div');
+        emptyBox.className = "p-6 text-center bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-500 space-y-2";
+        emptyBox.innerHTML = `
+          <i class="fa-solid fa-folder-open text-lg text-slate-400 block"></i>
+          <p class="font-semibold">Tiada kad ditemui untuk tapisan ini.</p>
+          <p class="text-[11px] text-slate-400">Klik <strong>"+ Tambah Kad"</strong> di atas untuk menambah kad baharu terus ke dalam Tahun/Kelas & Subjek ini.</p>
+        `;
+        container.appendChild(emptyBox);
+      }
     }
 
     window.handleCardFileUpload = async function(event, idx) {
@@ -1624,14 +1747,18 @@
       }
     };
 
+    // Tambah kad baharu dan auto-ikut penapis Tahun/Kelas & Subjek yang sedang dipilih di dalam editor
     function createNewProjectCard() {
       compileInputsToState();
+      const defaultKelas = editorFilterKelas || window.PORTAL_DATA.kelasList[0] || "";
+      const defaultSubjek = editorFilterSubjek || window.PORTAL_DATA.subjekList[0] || "";
+
       window.PORTAL_DATA.projects.unshift({
         id: "proj-" + Date.now(),
         title: "Kandungan Baru",
         category: window.PORTAL_DATA.categories[0] || "Website",
-        kelas: window.PORTAL_DATA.kelasList[0] || "",
-        subjek: window.PORTAL_DATA.subjekList[0] || "",
+        kelas: defaultKelas,
+        subjek: defaultSubjek,
         description: "Tambah penerangan untuk modul atau website ini.",
         url: "https://example.com",
         buttonText: "Buka Laman",
@@ -1643,6 +1770,7 @@
     }
 
     window.removeProjectFromEditor = function(index) {
+      compileInputsToState();
       if (confirm("Padam kad ini? Jangan lupa klik 'Simpan ke Cloud' selepas memadam.")) {
         window.PORTAL_DATA.projects.splice(index, 1);
         populateProjectsEditorList();
@@ -1650,6 +1778,7 @@
       }
     };
 
+    // Kemas kini hanya kad yang sedang dipaparkan ke dalam memori tanpa memadam kad yang ditapis/tersembunyi
     function compileInputsToState() {
       const d = window.PORTAL_DATA;
       d.profile.avatarUrl = $('edit-profile-avatar').value.trim();
@@ -1692,18 +1821,16 @@
       const subjekArray = $('edit-subjek-tags').value.split(',').map(s => s.trim()).filter(s => s !== '');
       if (subjekArray.length > 0) d.subjekList = subjekArray;
 
-      const compiledProjects = [];
-      qSA('#editor-projects-list > div').forEach(row => {
+      // Kemas kini setiap kad berdasarkan indeks sebenar dalam d.projects
+      qSA('#editor-projects-list > .editor-project-row').forEach(row => {
         const index = parseInt(row.dataset.index);
-        const updatedProj = { ...window.PORTAL_DATA.projects[index] };
-        row.querySelectorAll('.proj-input').forEach(input => {
-          updatedProj[input.dataset.key] = input.value;
-        });
-        compiledProjects.push(updatedProj);
+        if (!isNaN(index) && d.projects[index]) {
+          row.querySelectorAll('.proj-input').forEach(input => {
+            d.projects[index][input.dataset.key] = input.value;
+          });
+        }
       });
-      if (compiledProjects.length > 0 || window.PORTAL_DATA.projects.length === 0) {
-        d.projects = compiledProjects;
-      }
+
       saveStateLocal();
     }
 
